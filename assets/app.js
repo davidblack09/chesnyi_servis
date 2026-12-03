@@ -1,3 +1,12 @@
+} catch (error) {
+  console.error("EMAILJS ERROR:", error);
+  console.error("ERROR TEXT:", error.text);
+
+  formStatus.textContent =
+    "Помилка: " + (error.text || error.message || "невідома помилка");
+
+  formStatus.style.color = "red";
+}
 await emailjs.sendForm(
   "service_nmvz4tf",
   "template_xibaipr",
