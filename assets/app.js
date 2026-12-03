@@ -1,3 +1,8 @@
+await emailjs.sendForm(
+  "service_nmvz4tf",
+  "template_xibaipr",
+  requestForm
+);
 emailjs.init({
   publicKey: "giw913Vp6sjzevyXZ"
 });
