@@ -184,40 +184,72 @@
         <p>Заповніть коротку форму. Ми зв'яжемося з вами, уточнимо деталі та погодимо наступний крок.</p>
         <p class="contact-line">Натисніть кнопку нижче, щоб надіслати заявку через Telegram.</p>
       </div>
-      <form class="request-form" id="requestForm"       action="https://formsubmit.co/ТВОЙ_EMAIL"       method="POST">      <input type="hidden" name="_subject" value="Новая заявка — Чесний Сервіс">     <input type="hidden" name="_template" value="table">     <input type="hidden" name="_captcha" value="true">
-        <label>Ваше ім'я<input name="name" required maxlength="80" placeholder="Як до вас звертатися?"></label>
-        <label>Номер телефону<input name="phone" required inputmode="tel" maxlength="30" placeholder="+380..."></label>
-        <label>Марка кавомашини
-          <select name="brand" required>
-            <option value="">Оберіть марку</option>
-            <option>Philips / Saeco</option>
-            <option>DeLonghi</option>
-            <option>Siemens / Bosch</option>
-            <option>Jura</option>
-            <option>Nivona</option>
-            <option>Melitta</option>
-            <option>Franke</option>
-            <option>Інша</option>
-          </select>
-        </label>
-        <label>Опишіть проблему<textarea name="problem" required maxlength="1000" rows="3"
-            placeholder="Наприклад: не збиває молоко, протікає вода..."></textarea></label>
-        <label>Район або адреса<input name="area" required maxlength="160"
-            placeholder="Наприклад: Черемушки, Таїрова..."></label>
-        <label>Як передати кавомашину
-          <select name="handover" required>
-            <option value="">Оберіть варіант</option>
-            <option>Потрібен платний забір з дому</option>
-            <option>Привезу самостійно</option>
-            <option>Потрібна консультація</option>
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" name="consent" required> Погоджуюся на обробку контактних даних для
-          відповіді на заявку.</label>
-        <input type="text" name="_honey" class="hp"        tabindex="-1" autocomplete="off">
-        <button class="button submit-button" type="submit">ПІДГОТУВАТИ ЗАЯВКУ</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+     
+<form class="request-form" id="requestForm"
+      action="https://formsubmit.co/ТВОЙ_EMAIL"
+      method="POST">
+
+  <input type="hidden" name="_subject" value="Новая заявка — Чесний Сервіс">
+  <input type="hidden" name="_template" value="table">
+
+  <label>Ваше ім'я
+    <input type="text" name="name" required maxlength="80"
+           placeholder="Як до вас звертатися?">
+  </label>
+
+  <label>Номер телефону
+    <input type="tel" name="phone" required inputmode="tel" maxlength="30"
+           placeholder="+380...">
+  </label>
+
+  <label>Марка кавомашини
+    <select name="brand" required>
+      <option value="">Оберіть марку</option>
+      <option>Philips / Saeco</option>
+      <option>DeLonghi</option>
+      <option>Siemens / Bosch</option>
+      <option>Jura</option>
+      <option>Nivona</option>
+      <option>Melitta</option>
+      <option>Franke</option>
+      <option>Інша</option>
+    </select>
+  </label>
+
+  <label>Опишіть проблему
+    <textarea name="problem" required maxlength="1000" rows="3"
+              placeholder="Наприклад: не збиває молоко, протікає вода..."></textarea>
+  </label>
+
+  <label>Район або адреса
+    <input type="text" name="area" required maxlength="160"
+           placeholder="Наприклад: Черемушки, Таїрова...">
+  </label>
+
+  <label>Як передати кавомашину
+    <select name="handover" required>
+      <option value="">Оберіть варіант</option>
+      <option>Потрібен платний забір з дому</option>
+      <option>Привезу самостійно</option>
+      <option>Потрібна консультація</option>
+    </select>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" name="consent" value="Так" required>
+    Погоджуюся на обробку контактних даних для відповіді на заявку.
+  </label>
+
+  <input type="text" name="_honey" class="hp"
+         tabindex="-1" autocomplete="off">
+
+  <button class="button submit-button" type="submit">
+    НАДІСЛАТИ ЗАЯВКУ
+  </button>
+
+  <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+
     </section>
   </main>
 
