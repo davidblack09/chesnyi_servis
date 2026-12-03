@@ -185,8 +185,7 @@
         <p class="contact-line">Натисніть кнопку нижче, щоб надіслати заявку через Email</p>
       </div>
      
-<form class="request-form" id="requestForm"
-      method="POST">
+<form class="request-form" id="requestForm">
 
   <input type="hidden" name="_subject" value="Новая заявка — Чесний Сервіс">
   <input type="hidden" name="_template" value="table">
@@ -261,6 +260,57 @@
     <small>© <span id="year"></span> Чесний Сервіс. Усі права захищені.</small>
   </footer>
   <script src="assets/app.js"></script>
+
+<!-- EmailJS библиотека -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+<script>
+  // Инициализация EmailJS
+  emailjs.init({
+    publicKey: "ТВОЙ_PUBLIC_KEY"
+  });
+
+  const requestForm = document.getElementById("requestForm");
+  const formStatus = document.getElementById("formStatus");
+  const submitButton = requestForm.querySelector(".submit-button");
+
+  requestForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    // Проверка антиспам-поля
+    if (requestForm.querySelector('[name="_honey"]').value) {
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "ВІДПРАВЛЕННЯ...";
+    formStatus.textContent = "";
+
+    try {
+      await emailjs.sendForm(
+        "ТВОЙ_SERVICE_ID",
+        "ТВОЙ_TEMPLATE_ID",
+        requestForm
+      );
+
+      formStatus.textContent = "Дякуємо! Заявку успішно надіслано.";
+      formStatus.style.color = "green";
+
+      requestForm.reset();
+
+    } catch (error) {
+      console.error("EmailJS error:", error);
+
+      formStatus.textContent =
+        "Помилка відправлення. Спробуйте ще раз.";
+
+      formStatus.style.color = "red";
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "НАДІСЛАТИ ЗАЯВКУ";
+    }
+  });
+</script>
 </body>
 
-</html>
