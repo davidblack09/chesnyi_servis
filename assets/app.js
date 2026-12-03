@@ -1,27 +1,23 @@
-} catch (error) {
-  console.error("EMAILJS ERROR:", error);
-  console.error("ERROR TEXT:", error.text);
 
-  formStatus.textContent =
-    "Помилка: " + (error.text || error.message || "невідома помилка");
+// =====================================
+// EMAILJS — ИНИЦИАЛИЗАЦИЯ
+// =====================================
 
-  formStatus.style.color = "red";
-}
-await emailjs.sendForm(
-  "service_nmvz4tf",
-  "template_xibaipr",
-  requestForm
-);
 emailjs.init({
   publicKey: "Kw3aXyx9bwtu4JsKK"
 });
-event.preventDefault();
+
+
+// =====================================
+// МОБИЛЬНОЕ МЕНЮ
+// =====================================
+
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
 menuButton?.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
+  const isOpen = nav?.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(!!isOpen));
 });
 
 nav?.querySelectorAll('a').forEach(link => {
@@ -31,34 +27,74 @@ nav?.querySelectorAll('a').forEach(link => {
   });
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
 
-// Замініть на username свого Telegram без символу @.
-const TELEGRAM_USERNAME = 'YOUR_TELEGRAM_USERNAME';
+// =====================================
+// ТЕКУЩИЙ ГОД
+// =====================================
+
+const yearElement = document.getElementById('year');
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+// =====================================
+// ОТПРАВКА ФОРМЫ ЧЕРЕЗ EMAILJS
+// =====================================
 
 const form = document.getElementById('requestForm');
 const statusBox = document.getElementById('formStatus');
 
-form?.addEventListener('submit', event => {
+form?.addEventListener('submit', async (event) => {
+
   event.preventDefault();
+
   if (!form.reportValidity()) return;
 
-  const data = new FormData(form);
-  const message = [
-    '🟢 Нова заявка — Чесний Сервіс',
-    `Ім’я: ${data.get('name')}`,
-    `Телефон: ${data.get('phone')}`,
-    `Марка кавомашини: ${data.get('brand')}`,
-    `Проблема: ${data.get('problem')}`,
-    `Район / адреса: ${data.get('area')}`,
-    `Передача: ${data.get('handover')}`
-  ].join('\n');
+  // Защита от спама
+  const honey = form.querySelector('[name="_honey"]');
 
-  const username = TELEGRAM_USERNAME.trim().replace(/^@/, '');
-  const url = username && username !== 'YOUR_TELEGRAM_USERNAME'
-    ? `https://t.me/${encodeURIComponent(username)}?text=${encodeURIComponent(message)}`
-    : `https://t.me/share/url?url=${encodeURIComponent('https://example.com')}&text=${encodeURIComponent(message)}`;
+  if (honey?.value.trim()) return;
 
-  statusBox.textContent = 'Telegram відкриється з підготовленим текстом. Перевірте заявку та натисніть «Надіслати».';
-  window.open(url, '_blank', 'noopener,noreferrer');
+  const submitButton = form.querySelector('.submit-button');
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'ВІДПРАВЛЕННЯ...';
+
+  statusBox.textContent = '';
+
+  try {
+
+    await emailjs.sendForm(
+      'service_nmvz4tf',
+      'template_xibaipr',
+      form
+    );
+
+    statusBox.textContent =
+      'Дякуємо! Вашу заявку успішно надіслано.';
+
+    statusBox.style.color = 'green';
+
+    form.reset();
+
+  } catch (error) {
+
+    console.error('EMAILJS ERROR:', error);
+    console.error('ERROR TEXT:', error.text);
+
+    statusBox.textContent =
+      'Помилка: ' +
+      (error.text || error.message || 'Спробуйте ще раз.');
+
+    statusBox.style.color = 'red';
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = 'НАДІСЛАТИ ЗАЯВКУ';
+
+  }
+
 });
