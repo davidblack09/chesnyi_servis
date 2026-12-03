@@ -1,3 +1,6 @@
+emailjs.init({
+  publicKey: "giw913Vp6sjzevyXZ"
+});
 event.preventDefault();
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
