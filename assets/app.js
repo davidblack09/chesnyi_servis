@@ -4,7 +4,7 @@ await emailjs.sendForm(
   requestForm
 );
 emailjs.init({
-  publicKey: "giw913Vp6sjzevyXZ"
+  publicKey: "Kw3aXyx9bwtu4JsKK"
 });
 event.preventDefault();
 const menuButton = document.querySelector('.menu-toggle');
