@@ -50,7 +50,7 @@ body { font-size: 18px; }
 .lead { font-size: 22px; line-height: 1.55; }
 .ticks li { font-size: 19px; margin: 14px 0; }
 .button { font-size: 18px; padding: 18px 24px; min-height: 60px; }
-.button-small { font-size: 15px; padding: 14px 18px; }
+.button-small { font-size: 20px; padding: 14px 18px; }
 .ad-banner { background: #EAF5EE; text-align: center; padding: 38px 20px; border-block: 2px solid #168747; }
 .ad-banner h2 { color: #096b32; font-size: clamp(30px, 4vw, 46px); line-height: 1.2; margin: 0 0 12px; }
 .ad-banner p { font-size: clamp(20px, 2.5vw, 27px); font-weight: 800; margin: 0 0 22px; }
@@ -132,6 +132,7 @@ footer { font-size: 16px; }
 footer small { font-size: 14px; }
 :focus-visible { outline: 4px solid #168747; outline-offset: 3px; }
 @media (max-width: 760px) {
+  .button-small { font-size: 23px; padding: 14px 18px; }
   body { font-size: 18px; }
   .hero h1 { font-size: 42px; }
   .lead { font-size: 20px; }
