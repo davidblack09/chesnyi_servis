@@ -2,27 +2,60 @@
 <html lang="uk">
 
 <head>
-  <!-- Favicon Чесний Сервіс -->
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.ico">
-  <link rel="shortcut icon" href="assets/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Чесний Сервіс — діагностика, обслуговування та ремонт кавомашин в Одесі. Забір і доставка за домовленістю.">
+  <meta name="description" content="Ремонт кавомашин в Одесі: діагностика, чистка від накипу, ремонт помп, заварювальних блоків і молочних систем. Вартість погоджуємо до початку робіт.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#168443">
-  <title>Чесний Сервіс — ремонт кавомашин в Одесі</title>
+  <link rel="canonical" href="https://chesnyiservis.com.ua/">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-concept.webp" fetchpriority="high">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Чесний Сервіс">
+  <meta property="og:title" content="Ремонт кавомашин в Одесі — Чесний Сервіс">
+  <meta property="og:description" content="Діагностика, чистка та ремонт кавомашин в Одесі. Погоджуємо вартість до початку ремонту.">
+  <meta property="og:url" content="https://chesnyiservis.com.ua/">
+  <meta property="og:image" content="https://chesnyiservis.com.ua/assets/hero-concept.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ремонт кавомашин в Одесі — чистка та сервіс | Чесний Сервіс</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Чесний Сервіс",
+    "url": "https://chesnyiservis.com.ua/",
+    "image": "https://chesnyiservis.com.ua/assets/hero-concept.webp",
+    "description": "Діагностика, обслуговування та ремонт кавомашин в Одесі. Вартість робіт погоджується після огляду техніки.",
+    "areaServed": {
+      "@type": "City",
+      "name": "Одеса"
+    },
+    "knowsAbout": [
+      "Ремонт кавомашин",
+      "Чистка кавомашин від накипу",
+      "Обслуговування заварювального блока",
+      "Ремонт помпи та гідросистеми кавомашини",
+      "Діагностика молочної системи",
+      "Діагностика електроніки кавомашин",
+      "Обслуговування кавомолки"
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Чесний Сервіс — головна">
-      <img src="assets/logo.png" alt="Чесний Сервіс">
+      <img src="assets/logo.webp" alt="Чесний Сервіс" width="230" height="58">
     </a>
-    <button class="menu-toggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
-    <nav class="nav">
+    <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-controls="site-navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="site-navigation" aria-label="Головна навігація">
       <a href="#home">Головна</a><a href="#services">Послуги</a><a href="#prices">Ціни</a>
-      <a href="#steps">Як працюємо</a><a href="#contacts">Контакти</a>
+      <a href="#steps">Як працюємо</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
     </nav>
     <!-- <a class="button button-small telegram-header" href="#request">Подати заявку</a> -->
     <a class="button button-small" href="#request">Залишити заявку</a>
@@ -32,8 +65,8 @@
     <section class="hero" id="home">
       <div class="hero-copy">
         <p class="eyebrow">ОДЕСА · РЕМОНТ КАВОМАШИН</p>
-        <h1>НЕ ПРАЦЮЄ КАВОМАШИНА? <span>МИ ДОПОМОЖЕМО!</span></h1>
-        <p class="lead">Ремонт та чистка кавомашин в Одесі. Заберемо з дому та повернемо після ремонту.</p>
+        <h1>РЕМОНТ КАВОМАШИН В ОДЕСІ <span>ДІАГНОСТИКА ТА ОБСЛУГОВУВАННЯ</span></h1>
+        <p class="lead">Ремонтуємо та обслуговуємо автоматичні кавомашини в Одесі. Визначаємо причину несправності й погоджуємо вартість робіт до ремонту.</p>
         <ul class="ticks">
           <li>Чесна вартість до початку ремонту</li>
           <li>Погоджуємо ремонт із клієнтом</li>
@@ -43,7 +76,7 @@
           <a class="button" href="#request">ПОДАТИ ЗАЯВКУ</a>
           <a class="button button-outline" href="#pickup">ЗАБІР І ДОСТАВКА</a>
         </div>
-        <p class="small-note">Працюємо у найближчих районах Одеси. Забір і доставка — платні.</p>
+        <p class="small-note">Працюємо в Одесі. Можливість платного забору та доставки узгоджуємо за адресою.</p>
       </div>
       <div class="hero-art" role="img" aria-label="Кавомашина на робочому столі майстра">
         <div class="art-label"><span class="dot"></span> Майстерня «Чесний Сервіс»</div>
@@ -72,7 +105,7 @@
       <div class="service-grid">
 
         <a href="#request" class="service-card">
-          <img src="assets/coffee-cleaning.png" alt="Повне ТО та чистка">
+          <img src="assets/coffee-cleaning.webp" loading="lazy" decoding="async" alt="Повне ТО та чистка">
           <div class="service-info">
             <h3>Повне ТО та чистка</h3>
             <p>Очищення від кавових масел і накипу.</p>
@@ -81,7 +114,7 @@
         </a>
 
         <a href="#request" class="service-card">
-          <img src="assets/brew-unit.png" alt="Заварювальний блок">
+          <img src="assets/brew-unit.webp" loading="lazy" decoding="async" alt="Заварювальний блок">
           <div class="service-info">
             <h3>Заварювальний блок</h3>
             <p>Чистка, обслуговування, заміна ущільнювачів.</p>
@@ -90,7 +123,7 @@
         </a>
 
         <a href="#request" class="service-card">
-          <img src="assets/pump.png" alt="Помпа та гідросистема">
+          <img src="assets/pump.webp" loading="lazy" decoding="async" alt="Помпа та гідросистема">
           <div class="service-info">
             <h3>Помпа та гідросистема</h3>
             <p>Діагностика подачі води, протікань і тиску.</p>
@@ -99,7 +132,7 @@
         </a>
 
         <a href="#request" class="service-card">
-          <img src="assets/milk-system.png" alt="Молочна система">
+          <img src="assets/milk-system.webp" loading="lazy" decoding="async" alt="Молочна система">
           <div class="service-info">
             <h3>Молочна система</h3>
             <p>Діагностика капучинатора та спінювання молока.</p>
@@ -108,7 +141,7 @@
         </a>
 
         <a href="#request" class="service-card">
-          <img src="assets/electronics.png" alt="Ремонт електроніки">
+          <img src="assets/electronics.webp" loading="lazy" decoding="async" alt="Ремонт електроніки">
           <div class="service-info">
             <h3>Електроніка</h3>
             <p>Перевірка плат керування, датчиків та електроніки.</p>
@@ -117,7 +150,7 @@
         </a>
 
         <a href="#request" class="service-card">
-          <img src="assets/grinder.png" alt="Кавомолка">
+          <img src="assets/grinder.webp" loading="lazy" decoding="async" alt="Кавомолка">
           <div class="service-info">
             <h3>Кавомолка</h3>
             <p>Перевірка жорен, двигуна та налаштувань помелу.</p>
@@ -125,6 +158,20 @@
           <span class="service-arrow">➜</span>
         </a>
 
+      </div>
+    </section>
+
+    <section class="section seo-section" id="brands">
+      <div class="section-heading">
+        <p class="eyebrow">СЕРВІС КАВОМАШИН В ОДЕСІ</p>
+        <h2>Ремонт та обслуговування кавомашин</h2>
+        <p>Допомагаємо визначити причину несправності та підібрати потрібний вид обслуговування.</p>
+      </div>
+      <div class="seo-copy">
+        <p><strong>Чесний Сервіс</strong> виконує діагностику, чистку та ремонт кавомашин в Одесі. Перевіряємо заварювальний блок, помпу й гідросистему, кавомолку, молочний тракт, датчики та електроніку. Перелік робіт і вартість погоджуємо з клієнтом після огляду техніки.</p>
+        <h3>З якими марками кавомашин звертаються</h3>
+        <p>На сайті можна залишити заявку щодо кавомашин <strong>Philips, Saeco, DeLonghi, Siemens, Bosch, Jura, Nivona, Melitta та Franke</strong>. Для іншої марки оберіть у формі пункт «Інша» та вкажіть модель і симптоми несправності.</p>
+        <p>Якщо кавомашина не подає воду, протікає, не готує каву, не збиває молоко, видає помилку або потребує очищення від накипу, опишіть проблему у формі заявки. Це допоможе попередньо зрозуміти ситуацію, але точну причину визначаємо під час діагностики.</p>
       </div>
     </section>
 
@@ -177,23 +224,52 @@
       <div class="pickup-visual">🚚<span>Зручна передача техніки</span></div>
     </section>
 
+    <section class="section faq-section" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">ПОШИРЕНІ ЗАПИТАННЯ</p>
+        <h2>Запитання про ремонт кавомашин</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Скільки коштує ремонт кавомашини?</summary>
+          <p>Вартість залежить від моделі, стану кавомашини, причини несправності та потрібних запчастин. Після огляду повідомляємо ціну й погоджуємо роботи до початку ремонту.</p>
+        </details>
+        <details>
+          <summary>Чи можна замовити чистку кавомашини?</summary>
+          <p>Так. Можна залишити заявку на повне технічне обслуговування, очищення від кавових масел і накипу. Необхідний обсяг робіт визначається після огляду.</p>
+        </details>
+        <details>
+          <summary>Що робити, якщо кавомашина не збиває молоко?</summary>
+          <p>Опишіть симптоми та марку кавомашини у формі. Причина може бути пов'язана з молочною системою, її забрудненням або іншими вузлами; потрібна діагностика.</p>
+        </details>
+        <details>
+          <summary>Чи забираєте кавомашину з дому?</summary>
+          <p>Можливість забору та доставки узгоджується індивідуально залежно від адреси. Послуга платна.</p>
+        </details>
+        <details>
+          <summary>Які марки кавомашин можна вказати у заявці?</summary>
+          <p>У формі доступні Philips / Saeco, DeLonghi, Siemens / Bosch, Jura, Nivona, Melitta, Franke та варіант «Інша».</p>
+        </details>
+      </div>
+    </section>
+
     <section class="section request-section" id="request">
       <div class="request-intro">
         <p class="eyebrow">МИ НА ЗВ'ЯЗКУ</p>
         <h2>Залиште заявку на ремонт</h2>
         <p>Заповніть коротку форму. Ми зв'яжемося з вами, уточнимо деталі та погодимо наступний крок.</p>
-        <p class="contact-line">Натисніть кнопку нижче, щоб надіслати заявку через Email</p>
+        <p class="contact-line">Надішліть заявку — ми уточнимо деталі та зв’яжемося з вами.</p>
       </div>
      
 <form class="request-form" id="requestForm">
 
   <label>Ваше ім'я
-    <input type="text" name="name" required maxlength="80"
+    <input type="text" name="name" autocomplete="name" required maxlength="80"
            placeholder="Як до вас звертатися?">
   </label>
 
   <label>Номер телефону
-    <input type="tel" name="phone" required inputmode="tel" maxlength="30"
+    <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" maxlength="30"
            placeholder="+380...">
   </label>
 
@@ -250,7 +326,7 @@
 
   <footer id="contacts">
     <a class="brand" href="#home" aria-label="Чесний Сервіс — головна">
-      <img src="assets/logo.png" alt="Чесний Сервіс">
+      <img src="assets/logo.webp" alt="Чесний Сервіс" width="230" height="58">
     </a>
     <p>Одеса · найближчі райони за погодженням</p>
 
