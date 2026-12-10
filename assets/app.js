@@ -3,9 +3,11 @@
 // EMAILJS — ИНИЦИАЛИЗАЦИЯ
 // =====================================
 
-emailjs.init({
-  publicKey: "Kw3aXyx9bwtu4JsKK"
-});
+if (window.emailjs) {
+  emailjs.init({
+    publicKey: "Kw3aXyx9bwtu4JsKK"
+  });
+}
 
 
 // =====================================
@@ -66,6 +68,10 @@ form?.addEventListener('submit', async (event) => {
 
   try {
 
+    if (!window.emailjs) {
+      throw new Error('Не вдалося завантажити сервіс надсилання. Оновіть сторінку та спробуйте ще раз.');
+    }
+
     await emailjs.sendForm(
       'service_nmvz4tf',
       'template_xibaipr',
@@ -85,7 +91,7 @@ form?.addEventListener('submit', async (event) => {
     console.error('ERROR TEXT:', error.text);
 
     statusBox.textContent =
-      'Помилка: ' +
+      'Не вдалося надіслати заявку: ' +
       (error.text || error.message || 'Спробуйте ще раз.');
 
     statusBox.style.color = 'red';
